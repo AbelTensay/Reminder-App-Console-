@@ -1,0 +1,94 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1950&q=80')
+    no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.container {
+  text-align: center;
+  color: white;
+}
+
+/* container for the two glass panels */
+.glass-row {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap; /* stack when space is tight */
+}
+
+/* limit width of each panel; form and list reuse .glass styles */
+.glass {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: blur(10px); /* Safari/iOS support */
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 24px;
+  width: 320px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* list-specific tweaks */
+.glass-list {
+  max-height: 60vh;
+  overflow: auto;
+  padding-bottom: 12px;
+}
+
+/* style individual reminder items inside the list */
+#reminders p {
+  background: rgba(255,255,255,0.06);
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin: 8px 0;
+  color: #fff;
+  font-size: 0.95em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+input, button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-size: 1em;
+}
+
+button {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+#reminders {
+  margin-top: 20px;
+  font-size: 1em;
+}
+
+/* small responsive adjustments */
+@media (max-width: 700px) {
+  .glass, .glass-list {
+    width: 90%;
+  }
+  .glass-row {
+    gap: 12px;
+  }
+}

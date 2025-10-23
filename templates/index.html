@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌿 Nature Reminder App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🌼 Nature Reminder App</h1>
+
+    <!-- NEW: row that holds form glass and reminders glass side-by-side -->
+    <div class="glass-row">
+      <div class="glass">
+        <label for="message">Reminder Message:</label>
+        <input
+          id="message"
+          name="message"
+          type="text"
+          placeholder="e.g. Meeting at 4 PM"
+          title="Enter the reminder message"
+          aria-label="Reminder message"
+        />
+
+        <label for="time">Time:</label>
+        <input
+          id="time"
+          name="time"
+          type="time"
+          placeholder="HH:MM"
+          title="Choose time (HH:MM)"
+          aria-label="Reminder time"
+        />
+
+        <!-- Date input: optional -->
+        <label for="date">Date (optional):</label>
+        <input
+          id="date"
+          name="date"
+          type="date"
+          placeholder="YYYY-MM-DD"
+          title="Choose date (optional)"
+          aria-label="Reminder date"
+        />
+
+        <button type="button" onclick="setReminder()">Set Reminder</button>
+      </div>
+
+      <!-- NEW: separate glass for listed reminders -->
+      <div class="glass glass-list" aria-live="polite" aria-atomic="true">
+        <h2 class="reminders-heading">Scheduled Reminders</h2>
+        <div id="reminders"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
